@@ -1,0 +1,16 @@
+"Act as an Expert Python Developer. I am an e-commerce seller processing Flipkart / E-Kart Logistics orders. The standard order PDF I download contains one order per page: the top half is the Shipping Label (which I need), and the bottom half is the Tax Invoice (which I want to discard to save paper).
+Please write a Python script using the PyMuPDF (fitz) library to automate cropping and rearranging these labels into a paper-saving layout.
+Here is the exact logic the script must follow:
+1. Input & Parsing:
+Accept an input PDF containing multiple pages.
+Iterate through every page in the document.
+2. Cropping (Isolating the Label):
+For each page, calculate the dimensions.
+Define a crop box that isolates only the top 50% of the page (e.g., from Y=0 down to Y=page_height / 2). This perfectly captures the E-Kart shipping label, barcodes, and addresses while discarding the invoice below it.
+3. N-Up Layout Generation (Saving Paper):
+Create a new, blank output PDF with standard A4 dimensions (595 x 842 points).
+Take the cropped shipping labels and arrange them into a 4-up grid (2 columns x 2 rows) on the A4 pages.
+Scaling: Scale the cropped labels slightly so they fit neatly into the 4 quadrants (Top-Left, Top-Right, Bottom-Left, Bottom-Right) with a small margin (e.g., 10 points) between them so they are easy to cut/tear.
+Pagination: Keep track of the placements. Once 4 labels are placed on a page, automatically generate a new A4 page and continue placing the remaining labels.
+4. Output:
+Save the final, paper-saving document as optimized_shipping_labels.pdf
